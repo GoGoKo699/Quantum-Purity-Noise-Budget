@@ -24,10 +24,10 @@ The weighted observable and the centered Haar-moment converse originate in [Coll
 
 ## A uniform mean from Pauli duality
 
-Let $`\mathcal P_n=\{I,X,Y,Z\}^{\otimes n}`$, and define $`a_P=\operatorname{Tr}(\psi P)`$. For a vector $`u`$, write $`u_P=\prod_{j:P_j\ne I}u_j`$ and $`Z(u)=\sum_{P\in\mathcal P_n}a_P^2 u_P`$. For $`P,Q\in\mathcal P_n`$, let $`s(P,Q)\in\{-1,1\}`$ be the sign in $`PQP=s(P,Q)Q`$. The Pauli expansion of a rank-one projector shows
+Let $`\mathcal P_n=\{I,X,Y,Z\}^{\otimes n}`$, and define $`a_P=\mathrm{Tr}(\psi P)`$. For a vector $`u`$, write $`u_P=\prod_{j:P_j\ne I}u_j`$ and $`Z(u)=\sum_{P\in\mathcal P_n}a_P^2 u_P`$. For $`P,Q\in\mathcal P_n`$, let $`s(P,Q)\in\{-1,1\}`$ be the sign in $`PQP=s(P,Q)Q`$. The Pauli expansion of a rank-one projector shows
 
 ```math
-a_P^2=\operatorname{Tr}(\psi P\psi P)
+a_P^2=\mathrm{Tr}(\psi P\psi P)
 =\frac{1}{d}\sum_{Q\in\mathcal P_n}s(P,Q)a_Q^2.
 ```
 
@@ -45,7 +45,7 @@ h=\bigotimes_{j=1}^n\left(t_j F_j+\frac{1-t_j}{2}I\right)
 =\frac1d\sum_{P\in\mathcal P_n}t_P P\otimes P.
 ```
 
-For $`\rho=\mathcal N(\psi)`$ set $`\mu=\operatorname{Tr}(h\rho^{\otimes 2})`$. The received Pauli coefficients are $`\eta_P a_P`$. With componentwise squaring and $`v_j=(1-t_j^2)/(1+3t_j^2)`$, the mean becomes
+For $`\rho=\mathcal N(\psi)`$ set $`\mu=\mathrm{Tr}(h\rho^{\otimes 2})`$. The received Pauli coefficients are $`\eta_P a_P`$. With componentwise squaring and $`v_j=(1-t_j^2)/(1+3t_j^2)`$, the mean becomes
 
 ```math
 \mu=\frac{Z(t^2)}d=C_n Z(v)\geq C_n.
@@ -58,28 +58,28 @@ The last inequality uses $`v_j\geq0`$ and the identity term of $`Z`$. Under the 
 Squaring the local factor of $`h`$ gives an identity coefficient $`(1+3t_j^2)/4`$ and coefficient $`t_j(1-t_j)/2`$ on the sum of the three nonidentity terms $`P_j\otimes P_j`$. Therefore
 
 ```math
-\operatorname{Tr}(h^2\rho^{\otimes2})=C_n Z(q),
+\mathrm{Tr}(h^2\rho^{\otimes2})=C_n Z(q),
 \qquad
 q_j=\frac{2t_j^2(1-t_j)}{1+3t_j^2}.
 ```
 
 For $`0\leq t_j\leq1`$, the inequality $`2t_j^2\leq1+t_j`$ gives $`0\leq q_j\leq v_j`$. The nonnegative coefficients of $`Z`$ imply $`C_n Z(q)\leq\mu`$. Under the null the second moment is exactly $`C_n`$.
 
-For two pair terms sharing a copy, let $`\mathcal K=\mathcal N^2`$. Partial trace gives $`\operatorname{Tr}_2[h(I\otimes\rho)]=\mathcal K(\rho)`$. Both orderings of $`h_{12}h_{13}`$ then have the real expectation $`\operatorname{Tr}[\rho\,\mathcal K(\rho)^2]`$. The eigenvalues of $`\mathcal K`$ in the Pauli basis lie in $`[0,1]`$, so
+For two pair terms sharing a copy, let $`\mathcal K=\mathcal N^2`$. Partial trace gives $`\mathrm{Tr}_2[h(I\otimes\rho)]=\mathcal K(\rho)`$. Both orderings of $`h_{12}h_{13}`$ then have the real expectation $`\mathrm{Tr}[\rho\,\mathcal K(\rho)^2]`$. The eigenvalues of $`\mathcal K`$ in the Pauli basis lie in $`[0,1]`$, so
 
 ```math
-\operatorname{Tr}[\mathcal K(\rho)^2]\leq
-\operatorname{Tr}[\rho\,\mathcal K(\rho)]=\mu.
+\mathrm{Tr}[\mathcal K(\rho)^2]\leq
+\mathrm{Tr}[\rho\,\mathcal K(\rho)]=\mu.
 ```
 
-Positivity and the operator norm thus give $`\operatorname{Tr}[\rho\,\mathcal K(\rho)^2]\leq\mu^{3/2}`$. This covariance vanishes after subtracting $`\mu_0^2`$ under $`H_0`$ because $`\mathcal K(\tau)=\tau`$.
+Positivity and the operator norm thus give $`\mathrm{Tr}[\rho\,\mathcal K(\rho)^2]\leq\mu^{3/2}`$. This covariance vanishes after subtracting $`\mu_0^2`$ under $`H_0`$ because $`\mathcal K(\tau)=\tau`$.
 
 Measure the Hermitian observable $`U_L=\binom L2^{-1}\sum_{a\lt b}h_{ab}`$ on $`L\geq 2`$ copies. This is one joint spectral measurement on overlapping pairs, a degree-two [quantum U-statistic](../references/RELATED_WORK.md#quantum-ustatistics). Its first two moments follow by expanding the observable square. Disjoint pairs are independent under each fixed source, and a pair shares one copy with $`2(L-2)`$ other pairs. The resulting bounds are
 
 ```math
 \begin{aligned}
-\operatorname{Var}_0(U_L)&=\frac{2(C_n-d^{-2})}{L(L-1)},\\
-\operatorname{Var}_\psi(U_L)&\leq
+\mathrm{Var}_0(U_L)&=\frac{2(C_n-d^{-2})}{L(L-1)},\\
+\mathrm{Var}_\psi(U_L)&\leq
 \frac{2\mu}{L(L-1)}+\frac{4(L-2)\mu^{3/2}}{L(L-1)}.
 \end{aligned}
 ```
@@ -116,13 +116,13 @@ For $`\phi`$ Haar pure, define $`D_\phi=\mathcal K(\phi)-I/d`$. Each nonidentity
 
 where $`\|\cdot\|_2`$ is the Hilbert–Schmidt norm. For a number $`0\lt\varepsilon\lt1`$, condition the prior on the set $`G`$ of pure states with $`\|D_\phi\|_2\leq\sqrt{V_n/\varepsilon}`$. Markov's inequality gives its Haar mass $`p\geq1-\varepsilon`$.
 
-For fixed $`\phi\in G`$ and unconditioned Haar $`\psi`$, put $`z=d\operatorname{Tr}(\psi D_\phi)`$. The permutation-cycle expansion of the Haar moment gives $`\mathbb E z^k=k!d^k h_k/(d)_k`$, where $`(d)_k=d(d+1)\cdots(d+k-1)`$ and $`h_k`$ is the coefficient of $`s^k`$ in
+For fixed $`\phi\in G`$ and unconditioned Haar $`\psi`$, put $`z=d\mathrm{Tr}(\psi D_\phi)`$. The permutation-cycle expansion of the Haar moment gives $`\mathbb E z^k=k!d^k h_k/(d)_k`$, where $`(d)_k=d(d+1)\cdots(d+k-1)`$ and $`h_k`$ is the coefficient of $`s^k`$ in
 
 ```math
-\exp\left(\sum_{\ell\geq2}\frac{\operatorname{Tr}(D_\phi^\ell)}{\ell}s^\ell\right).
+\exp\left(\sum_{\ell\geq2}\frac{\mathrm{Tr}(D_\phi^\ell)}{\ell}s^\ell\right).
 ```
 
-There is no linear term because $`\operatorname{Tr}D_\phi=0`$. Taking absolute coefficient bounds and using $`|\operatorname{Tr}(D_\phi^\ell)|\leq\|D_\phi\|_2^\ell`$ for $`\ell\geq2`$ gives
+There is no linear term because $`\mathrm{Tr}D_\phi=0`$. Taking absolute coefficient bounds and using $`|\mathrm{Tr}(D_\phi^\ell)|\leq\|D_\phi\|_2^\ell`$ for $`\ell\geq2`$ gives
 
 ```math
 \mathbb E_\psi e^{mz}\leq
@@ -131,7 +131,7 @@ There is no linear term because $`\operatorname{Tr}D_\phi=0`$. Taking absolute c
 x=m\sqrt{V_n/\varepsilon}\lt1.
 ```
 
-For all pure $`\psi,\phi`$, the kernel $`1+z=d\operatorname{Tr}[\psi\mathcal K(\phi)]`$ is nonnegative. The all-copy collision identity from the [channel bound](channel_bound.md#2-exact-collision-identity) is valid for any prior, including the restricted prior on $`G`$. If $`M_m`$ is its noisy $`m`$-copy mixture, then
+For all pure $`\psi,\phi`$, the kernel $`1+z=d\mathrm{Tr}[\psi\mathcal K(\phi)]`$ is nonnegative. The all-copy collision identity from the [channel bound](channel_bound.md#2-exact-collision-identity) is valid for any prior, including the restricted prior on $`G`$. If $`M_m`$ is its noisy $`m`$-copy mixture, then
 
 ```math
 1+\chi^2_{1/2}(M_m\|\tau^{\otimes m})

@@ -23,10 +23,10 @@ T2 reuses those ingredients. The new step is a pure-state Pauli duality bound on
 
 **Locator and assumptions.** Published Theorem 2.4; preprint Appendix E.1, Theorem E.2 and Eq. (31). The learner makes adaptive measurements on pairs of independently depolarized copies, retaining classical information between pairs. With their replacement-noise parameter $`\lambda=1-\eta`$, the lower bound is
 
-$$
+```math
 \Omega\!\left(\min\left\{2^{n/2},
 \left[\frac{4}{1+3(1-\lambda)^4}\right]^n\right\}\right).
-$$
+```
 
 **Relation.** This lower bound applies to the adaptive two-copy reset baseline. A minimax protocol also succeeds on their Haar prior, so it inherits the lower bound. When $`C_n\geq d^{-1/2}`$ in the homogeneous asymptotic regime, their lower bound is $`\Omega(C_n^{-1})`$ and the two-copy version of T2 matches it uniformly over all pure inputs. The unrestricted T2 rate is $`\Theta_\delta(C_n^{-1/2})`$. Their noise-resilient encoded-state example gives a separate source promise.
 
@@ -143,11 +143,11 @@ Chapter 2 supplies states, channels, and measurements. Chapter 3, Theorem 3.4 is
 
 Proposition 6, Eq. (7), gives
 
-$$
+```math
 \mathbb E_\psi[\psi^{\otimes m}]
 =\frac{\sum_{\pi\in S_m}P_\pi}
 {d(d+1)\cdots(d+m-1)}.
-$$
+```
 
 This is the standard moment identity used in the channel-bound proof. The permutation trace factorization and the cycle-counting product are derived there in the notation of this problem. Harrow's Section 3 also explains higher-moment concentration methods.
 
