@@ -231,7 +231,7 @@ More generally, if $`B_n=o(n)`$, the finite-size upper bound eventually applies.
 \log M_n(\delta)=\Theta_\delta(1+B_n).
 ```
 
-The added one is necessary to state this uniformly when $`B_n`$ is bounded or zero. The result fixes the polynomial-versus-superpolynomial boundary; it does not identify the optimal constant in an exponential sample-complexity rate.
+The added one makes this statement uniform for bounded or zero $`B_n`$. In this subextensive regime [T2](minimax_collective.md) gives the exact profile-dependent scale $`\Theta_\delta(C_n^{-1/2})`$ once $`C_n\geq2/d`$. T1 also covers all remaining profiles and is attained at the polynomial boundary by the simpler two-copy method.
 
 ### Oscillating sequences
 

@@ -29,7 +29,7 @@ A_n=\prod_i\frac{1+3\eta_i^2}{4}\ge4^{-B_n}.
 
 For logarithmic $`B_n`$, this signal is inverse polynomial, whereas the null purity $`2^{-n}`$ is exponentially small. Pair measurements can resolve the gap with polynomially many copies. This argument holds for entangled pure inputs and does not require different Pauli errors to produce orthogonal states.
 
-The two bounds establish the same polynomial boundary without determining the exact optimal exponential rate. The [threshold theorem](threshold.md) states the finite bounds and the regime in which they give matching exponential dependence up to constants.
+The [threshold theorem](threshold.md) establishes the polynomial boundary. The [weighted collective measurement](minimax_collective.md) determines the optimal copy scale when $`C_n\geq2/d`$, using the individual rates to weight the swaps. Its overlap covariance is small enough that coherent comparisons across many copies can reduce the copy count.
 
 ## 3. Which resources the positive procedure uses
 
@@ -58,7 +58,7 @@ An exponential lower bound does not imply that every extensive noise profile has
 
 Conversely, when every depolarizing retention parameter is positive, the finite-dimensional channel is invertible as a linear map. Its pure-output image cannot contain the null. Compactness gives a positive separation for each fixed system size, so finite tomography followed by testing is possible, even when the number of examples is very large. Linear invertibility does not supply a physical inverse channel or a polynomial bound.
 
-Finally, an exponential quantum sample lower bound does not determine the ratio between the best quantum and classical strategies. Establishing that ratio would require matched bounds in a separately specified classical measurement model. The statement established here is the unrestricted quantum learner's polynomial threshold for the given source promise.
+Finally, an exponential quantum sample lower bound does not determine the ratio between the best quantum and classical strategies. Establishing that ratio would require matched bounds in a separately specified classical measurement model. The weighted rate also gives a matched comparison between unrestricted coherent memory and adaptive two-copy measurements in the specified homogeneous regime.
 
 ## 6. Connection to prior work
 

@@ -8,6 +8,14 @@ The relevant comparisons involve three separate choices: the promise on the orig
 
 ## Closest comparisons
 
+<a id="collective-purity-advantage"></a>
+### Collective Purity Advantage: the homogeneous Haar-average rate
+
+[Collective Purity Advantage, source 05730a0](https://github.com/GoGoKo699/Collective-Purity-Advantage/tree/05730a0509b3f83e544b2709fa9fe685339e011d) studies the same fixed repeated source under fixed homogeneous depolarization. Its [model, Theorem 1](https://github.com/GoGoKo699/Collective-Purity-Advantage/blob/05730a0509b3f83e544b2709fa9fe685339e011d/science/model.md) gives the optimal collective copy rate under equal prior probabilities and a Haar draw of the pure source. Its [weighted measurement](https://github.com/GoGoKo699/Collective-Purity-Advantage/blob/05730a0509b3f83e544b2709fa9fe685339e011d/science/collective_measurement.md), Eqs. (32)–(39), is the homogeneous version of the kernel and variance decomposition used in [T2](../science/minimax_collective.md). Its [conditioned Haar converse](https://github.com/GoGoKo699/Collective-Purity-Advantage/blob/05730a0509b3f83e544b2709fa9fe685339e011d/science/collective_lower_bound.md) supplies the centered moment argument. The [two-copy measurement](https://github.com/GoGoKo699/Collective-Purity-Advantage/blob/05730a0509b3f83e544b2709fa9fe685339e011d/science/pair_comparison.md) already resolves the weighted kernel through local Bell outcomes.
+
+T2 reuses those ingredients. The new step is a pure-state Pauli duality bound on the variance for each fixed source, replacing the comparator's average-source calculation in the attaining test. This yields matching minimax copy bounds and uniform constants at known heterogeneous noise profiles with $`C_n\geq2/d`$. The companion's homogeneous Haar-average theorem also covers stronger noise for which this uniform construction supplies no upper bound.
+
+
 <a id="cgk2026"></a>
 ### Cotler, Gong and Kannan: noisy two-copy purity testing
 
@@ -20,7 +28,7 @@ $$
 \left[\frac{4}{1+3(1-\lambda)^4}\right]^n\right\}\right).
 $$
 
-**Relation.** This establishes the fragility of the two-copy advantage and motivates the acquisition-noise model. The theorem here permits a measurement on arbitrarily many copies at once. Its weaker numerical exponent should not be presented as an improvement of the bound above: the measurement classes differ. Their noise-resilient encoded-state example assumes additional structure of the source; it is compatible with a worst-case result for unrestricted pure inputs.
+**Relation.** This lower bound applies to the adaptive two-copy reset baseline. A minimax protocol also succeeds on their Haar prior, so it inherits the lower bound. When $`C_n\geq d^{-1/2}`$ in the homogeneous asymptotic regime, their lower bound is $`\Omega(C_n^{-1})`$ and the two-copy version of T2 matches it uniformly over all pure inputs. The unrestricted T2 rate is $`\Theta_\delta(C_n^{-1/2})`$. Their noise-resilient encoded-state example gives a separate source promise.
 
 Theorem numbering above was checked in the January 14, 2026 preprint and the published main text; the preprint is explicitly identified where it supplies the formal statement.
 
@@ -108,6 +116,17 @@ The inspected preprint is v3, March 29, 2024. Journal metadata were checked sepa
 
 ## Standard ingredients and exact source locations
 
+<a id="shor-laflamme"></a>
+### Shor, Laflamme and Rains: quantum weight enumerators
+
+Peter W. Shor and Raymond Laflamme, “Quantum MacWilliams Identities,” [arXiv:quant-ph/9610040](https://arxiv.org/abs/quant-ph/9610040). Eric M. Rains, “Quantum Weight Enumerators,” [arXiv:quant-ph/9612015](https://arxiv.org/abs/quant-ph/9612015). These works establish the quantum weight-enumerator transform and its extension. The version used in T2 is its pure-projector specialization with a different weight at each site, derived directly from local Pauli commutation signs. The proof compares the two specific transformed coefficient vectors that arise in the mean and second moment.
+
+<a id="quantum-ustatistics"></a>
+### Guţă and Butucea: quantum U-statistics
+
+Mădălin Guţă and Cristina Butucea, “Quantum U-statistics,” *Journal of Mathematical Physics* **51**, 102202 (2010), [arXiv:1004.2452](https://arxiv.org/abs/1004.2452). The average of one Hermitian kernel over pairs of copies is a degree-two quantum U-statistic. T2 uses this framework and derives its own finite-dimensional bounds on the first and second moments for the acquisition problem.
+
+
 The proofs in this repository give the required specializations explicitly. The following references identify established ingredients, rather than attributing the local bounds to them.
 
 <a id="watrous2018"></a>
@@ -185,6 +204,6 @@ Theorem 4 states that a unital qubit channel in canonical Bloch form is entangle
 
 The channel bound and the product-depolarizing criterion are proved in this repository. The cited works establish the surrounding models and the standard ingredients. No claim of absolute priority follows from this bounded comparison.
 
-The polynomial-sample equivalence concerns the specified product-depolarizing family. The general Petz parameter is a sufficient condition for hardness, not a complete classification of acquisition channels. The conclusions do not cover source-side encoding, access to the noise environment, a state-preparation oracle, or promises that restrict the pure states to a protected family.
+The polynomial-sample equivalence concerns the specified product-depolarizing family. T2 fixes the minimax copy scale on the stated $`C_n\geq2/d`$ profiles without classifying larger noise profiles. The general Petz parameter is a sufficient condition for hardness, not a complete classification of acquisition channels. The conclusions do not cover source-side encoding, access to the noise environment, a state-preparation oracle, or promises that restrict the pure states to a protected family.
 
 Bibliographic metadata and the stated locators were checked against primary publisher, author, or arXiv sources on October 25, 2026. Version-dependent statements and the one abstract-only comparison are identified above.
