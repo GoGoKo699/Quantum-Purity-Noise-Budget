@@ -1,6 +1,6 @@
 # Reproduce the finite checks
 
-The scientific conclusions are proved in the [channel bound](../science/channel_bound.md), [constructive test](../science/constructive_test.md) [threshold theorem](../science/threshold.md) and [optimal collective rate](../science/minimax_collective.md). This suite constructs small density matrices to check the normalizations, finite formulas and consequential boundary examples.
+The scientific conclusions are proved in the [channel bound](../science/channel_bound.md), [constructive test](../science/constructive_test.md), [threshold theorem](../science/threshold.md) and [optimal collective rate](../science/minimax_collective.md). This suite constructs small density matrices to check the normalizations, finite formulas and consequential boundary examples.
 
 ## Run
 
