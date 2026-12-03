@@ -88,6 +88,7 @@ The parameter $`B_n`$ enters the channel proof naturally. The equivalent budget 
 | **C1: collective channel converse** | A finite-copy collision-divergence bound in terms of the Petz round trip, valid for every finite-dimensional acquisition channel and unrestricted collective measurements | [Channel bound](channel_bound.md) |
 | **U1: constructive test** | A uniform output-purity floor for every pure input and an explicit two-copy procedure with bounded error | [Constructive test](constructive_test.md) |
 | **T1: logarithmic budget** | For heterogeneous local depolarization, polynomial-copy learnability holds exactly when $`B_n=O(\log n)`$, equivalently $`\Lambda_n=O(\log n)`$ | [Noise threshold](threshold.md) |
+| **T2: optimal collective rate** | Known heterogeneous rates with $`C_n=\prod_j(1+3\eta_j^4)/4\geq2/d`$ give the minimax copy complexity $`\Theta_\delta(C_n^{-1/2})`$ and a weighted test at any coherent block size | [Optimal collective rate](minimax_collective.md) |
 
 The central classification is
 
@@ -99,7 +100,7 @@ B_n=O(\log n).
 
 The sufficient procedure also has polynomial gate complexity. A fixed nonzero local noise rate on a positive fraction of sites gives an exponential lower bound on copies. If $`B_n/\log n\to\infty`$, the required copy count is superpolynomial. If $`B_n`$ merely fails to be $`O(\log n)`$, possibly through oscillations, the conclusion is that no uniform polynomial bound exists.
 
-For $`B_n=o(n)`$, the lower and upper bounds give exponential dependence on $`B_n`$ up to constants in the exponent. The exact exponent is not determined. For some extensive noise profiles the promises overlap exactly, giving infinite sample complexity; those profiles are not assigned a finite exponential upper bound.
+For $`B_n=o(n)`$, the condition $`C_n\geq2/d`$ eventually holds, and T2 fixes the optimal exponential scale from the individual rates. For some extensive noise profiles the promises overlap exactly, giving infinite sample complexity.
 
 ## 5. Why averaging over pure states is legitimate
 
@@ -117,6 +118,6 @@ At one copy, $`M_1=\sigma`$ for every channel. Multi-copy information comes from
 
 ## 6. Reading route and attribution
 
-Read the [channel converse](channel_bound.md), then the [constructive test](constructive_test.md) and their combination in the [threshold theorem](threshold.md). The [worked channels](examples.md) explain nonunital outputs, partial traces and exact failures of identifiability. The [interpretation](interpretation.md) brings together sample cost, available operations and the physical meaning of the budget.
+Read the [channel converse](channel_bound.md), then the [constructive test](constructive_test.md) and their combination in the [threshold theorem](threshold.md). The [weighted collective test](minimax_collective.md) resolves the copy rate where its uniform gap is available. The [worked channels](examples.md) explain nonunital outputs, partial traces and exact failures of identifiability. The [interpretation](interpretation.md) brings together sample cost, available operations and the physical meaning of the budget.
 
 The [related-work account](../references/RELATED_WORK.md) separates the contribution from the inherited Haar moment identity, Petz recovery, SWAP purity estimation, noisy two-copy learning bounds, collective bounds for entanglement-breaking noise, and partial-trace indistinguishability. The [verification guide](../verification/README.md) documents finite checks and their limits. Universal and asymptotic claims rest on the proofs, rather than on numerical enumeration.

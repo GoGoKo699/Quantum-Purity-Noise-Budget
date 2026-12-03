@@ -10,13 +10,16 @@ Authoritative files:
 - README.md: principal result, direct reading routes, reproduction and contact.
 - science/model.md: source interface, same fixed unknown pure state across
   copies, maximum-copy minimax error criterion, asymptotic quantifiers, notation
-  and the C1/U1/T1 result map.
+  and the C1/U1/T1/T2 result map.
 - science/channel_bound.md: general acquisition channel, support conventions,
   Petz round trip, Haar collision-moment proof and all-copy converse.
 - science/constructive_test.md: random-Pauli output-purity floor, SWAP testing,
   concentration, known-budget implementation and charged resources.
 - science/threshold.md: product-channel extrema, heterogeneous noise budget,
   exact polynomial criterion, subextensive scaling and extensive-noise boundary.
+- science/minimax_collective.md: matching copy law when C_n>=2/d, weighted
+  collective measurement, pure-source Pauli duality, centered Haar prior,
+  coherent-block guarantees, and the matched adaptive-pair comparison.
 - science/examples.md: worked channels and counterexamples explaining the
   general parameter, nonunital outputs and identifiability.
 - science/interpretation.md: physical mechanism, copy and computation resources,
@@ -33,15 +36,15 @@ Authoritative files:
 - verification/run_all.py: deterministic finite matrix and boundary checks.
 
 Reader routes:
-- For the scientific story, read model.md, threshold.md and interpretation.md.
+- For the scientific story, read model.md, threshold.md, minimax_collective.md and interpretation.md.
 - For study, begin with learning/MILESTONES.md, then use the relevant sections of
   learning/WATROUS_BRIDGE.md alongside each milestone's canonical science links.
   The map follows this project's dependencies rather than the book's contents;
   its targets are common to readers and do not record an individual's progress.
 - For the converse, read model.md and channel_bound.md, including the exact
   support and error conventions. Then compare the relevant source in RELATED_WORK.md.
-- For an implementable test, read constructive_test.md and its known-budget
-  option; the lower bound allows more general processing than that procedure.
+- For a known-budget pair test, read constructive_test.md. For the rate-adapted
+  collective spectral measurement, read minimax_collective.md.
 - For a boundary or apparent counterexample, read examples.md and check whether
   the source promise, independence across copies or pre-noise access changed.
 - For reproduction, run the documented verification command and distinguish
@@ -64,13 +67,15 @@ Scientific distinctions to preserve:
 - Polynomial bounds are eventually uniform in n at fixed error below one half.
   Merely failing O(log n), including oscillations, is different from the budget
   divided by log n tending to infinity.
-- The exponential dependence up to constants in the exponent has a matching
-  upper bound for B_n=o(n); some extensive profiles have infinite copy cost.
+- T2 gives minimax copy complexity Theta_delta(C_n^-1/2) for known heterogeneous
+  rates when C_n=prod_j[(1+3 eta_j^4)/4]>=2/d. This condition eventually holds
+  when B_n=o(n). Some larger noise profiles have infinite copy cost.
 - Known noise rates or a known sufficient budget bound are an input to the
   constructive procedure. Channel calibration is not supplied for free.
 - Two-copy SWAP sufficiency does not restrict the all-copy converse.
-- No exact optimal exponential constant or universal quantum/classical sample
-  advantage ratio is established.
+- The matched homogeneous two-copy comparison uses the inherited lower bound
+  where C_n>=d^-1/2. Intermediate block sizes have the stated upper bound.
+  The comparison is between two quantum memory models.
 - Haar moments, Petz recovery, SWAP testing, noisy two-copy lower bounds,
   entanglement-breaking all-memory bounds and partial-trace indistinguishability
   are inherited. Read the explicit attribution before making originality claims.

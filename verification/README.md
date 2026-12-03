@@ -1,6 +1,6 @@
 # Reproduce the finite checks
 
-The scientific conclusions are proved in the [channel bound](../science/channel_bound.md), [constructive test](../science/constructive_test.md) and [threshold theorem](../science/threshold.md). This suite independently constructs small density matrices to check the normalizations, finite formulas and consequential boundary examples.
+The scientific conclusions are proved in the [channel bound](../science/channel_bound.md), [constructive test](../science/constructive_test.md), [threshold theorem](../science/threshold.md) and [optimal collective rate](../science/minimax_collective.md). This suite constructs small density matrices to check the normalizations, finite formulas and consequential boundary examples.
 
 ## Run
 
@@ -11,7 +11,7 @@ python3 -m pip install -r verification/requirements.txt
 python3 verification/run_all.py
 ```
 
-The runner performs no network access and does not write output files. It exits unsuccessfully if an assertion fails. Its expected summary is 48 local-depolarization Haar-moment cases, 84 pure-state purity-floor cases, 25 amplitude-damping cases and 5 model-boundary checks, followed by `PASS: all finite matrix and model-boundary checks.` The largest matrix dimension in the local-depolarization suite is 512.
+The runner performs no network access and does not write output files. It exits unsuccessfully if an assertion fails. Its expected summary is 48 local-depolarization Haar-moment cases, 84 pure-state purity-floor cases, 25 amplitude-damping cases, 5 model-boundary checks, 60 weighted pure-state cases (with 40 explicit overlap checks), and 15 centered Haar norm checks, followed by `PASS: all finite matrix and model-boundary checks.` The largest matrix dimension in the local-depolarization suite is 512.
 
 ## What is checked
 
@@ -21,6 +21,7 @@ The runner performs no network access and does not write output files. It exits 
 | [verify_noise.py](verify_noise.py) | Applies the channel directly to deterministic and fixed-seed complex pure states | The random-Pauli output-purity floor, the budget inequalities and the state-space purity floor, including heterogeneous and zero retention parameters |
 | [verify_noise_general.py](verify_noise_general.py) | Applies amplitude damping to Haar moments and forms the nonuniform reference output directly | The sandwiched collision expression, trace-distance comparison, channel bound, exact two-copy value and rank-deficient full-replacement limit |
 | [verify_boundaries.py](verify_boundaries.py) | Constructs entangled, dephased and correlated-noise examples as explicit matrices | Exact overlap of the two promises after replacing half of a maximally entangled state; failure of the channel parameter to classify full dephasing; preservation of SWAP information under shared noise despite identical one-copy marginals |
+| [verify_collective.py](verify_collective.py) | Builds weighted local SWAP factors directly, applies the noisy channel to pure inputs and two-copy Haar moments, and evaluates pair kernels on explicit matrices | The uniformly bounded mean and second moment, their Pauli-transform formulas, shared-copy covariance and the exact centered Haar norm |
 
 Haar moments are represented by their exact finite permutation formula and then evaluated in double-precision arithmetic. These are not symbolic exact-arithmetic checks. Tolerances are at most a few times $`10^{-11}`$ for the tested inequalities; they accommodate floating-point roundoff rather than an analytical error term. The fixed random seed makes the selected pure-state examples reproducible, and their sample count is not evidence for all pure states.
 

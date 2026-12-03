@@ -1,6 +1,6 @@
 # Thirty milestones for the purity noise-budget result
 
-These milestones organize the project by mathematical dependency and scientific purpose. **Phase I contains twelve background milestones**, moving from individual states and operations to the clean collective-testing problem. **Phase II contains eighteen narrative and innovation milestones**, moving from a single acquisition channel to its collective moment bound, the heterogeneous noise threshold, and the boundaries of that conclusion. The allocation follows the proof: its operational and symmetry foundations are substantial, while its main argument requires separate converse, construction, asymptotic, and scope analyses.
+These milestones organize the project by mathematical dependency and scientific purpose. **Phase I contains twelve background milestones**, moving from individual states and operations to the clean collective-testing problem. **Phase II contains eighteen narrative and innovation milestones**, moving from a single acquisition channel to its collective moment bound, the heterogeneous noise threshold, the weighted collective rate, and their operating regimes. The allocation follows the proof: its operational and symmetry foundations are substantial, while its main argument requires separate converse, construction, asymptotic, and scope analyses.
 
 John Watrous, *The Theory of Quantum Information* (2018), is the educational anchor throughout. Specific sections supply the background language and results. The repository's scientific files are authoritative for the channel bound, its local calculations, and the threshold theorem; a Watrous pointer does not attribute those project results to the textbook. The [Watrous bridge](WATROUS_BRIDGE.md#source-route) records the source route and the distinction between imported ingredients and local derivations. Other references in the repository serve scientific attribution.
 
@@ -375,19 +375,19 @@ The phase starts with the reference output of one acquisition channel. It develo
 **Project pointers.** [T1](../science/threshold.md#theorem-t1-polynomial-learnability-if-and-only-if-the-budget-is-logarithmic); [oscillating rates](../science/threshold.md#oscillating-sequences); [result bridge](WATROUS_BRIDGE.md#reading-the-result).
 
 <a id="m25"></a>
-### M25 — What the bounds say beyond the threshold
+### M25 — Pauli duality controls the weighted comparison
 
-**Central question.** Which sample-growth claims follow for bounded and subextensive budgets?
+**Central question.** What makes a noise-weighted pair observable informative for every pure input?
 
-**Understanding target.** If $`B_n=o(n)`$, the upper gap is eventually positive and the bounds give $`\log M_n(\delta)=\Theta_\delta(1+B_n)`$. A bounded budget permits constant copies at fixed error for sufficiently large $`n`$, while $`B_n/\log n\to\infty`$ forces superpolynomial cost. The added one covers zero or bounded budgets, and exact exponential constants remain undetermined.
+**Understanding target.** The local factor $`t_jF_j+(1-t_j)I/2`$ uses $`t_j=\eta_j^2`$. Let $`Z`$ sum squared Pauli coefficients with site-dependent weights. For a pure projector, Pauli commutation signs transform the mean into $`C_n Z(v)`$ with $`v_j=(1-t_j^2)/(1+3t_j^2)`$. The second moment has weights $`q_j\leq v_j`$. Nonnegative coefficients give a pure-source mean at least $`C_n`$ and a second moment at most that mean.
 
-**Dependencies and story role.** [M24](#m24). This separates the sharp polynomial classification from the coarser quantitative rate information.
+**Dependencies and story role.** [M01](#m01), [M21](#m21), [M22](#m22), [M24](#m24). This prepares a sharper copy bound after the complete polynomial classification.
 
-**Conceptual connection.** A theorem can determine a complexity boundary exactly while retaining substantial slack in the optimal sample count.
+**Conceptual connection.** The same pure-state identity that gives the signal also bounds the variance of the noise-weighted measurement.
 
-**Watrous anchor.** [Section 3.1.1](https://jhwatrous.github.io/TQI.3.pdf) fixes the error criterion, and [Section 2.2.1](https://jhwatrous.github.io/TQI.2.pdf) fixes the channel family. The asymptotic comparisons come from T1's explicit bounds.
+**Watrous anchor.** [Sections 2.1.2 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf) fix states and measurement probabilities, and [Section 7.1.1](https://jhwatrous.github.io/TQI.7.pdf) supplies the permutation operator. The heterogeneous Pauli calculation is in T2.
 
-**Project pointers.** [Bounded and subextensive budgets](../science/threshold.md#bounded-and-subextensive-budgets); [homogeneous rates](../science/threshold.md#homogeneous-noise); [local-noise bridge](WATROUS_BRIDGE.md#local-noise-budget).
+**Project pointers.** [Uniform mean](../science/minimax_collective.md#a-uniform-mean-from-pauli-duality), [uniform variance](../science/minimax_collective.md#a-uniform-variance-bound), and [worked weighted example](WATROUS_BRIDGE.md#weighted-purity-bridge).
 
 <a id="m26"></a>
 ### M26 — Nonunital and singular channels test the general normalization
@@ -435,31 +435,31 @@ The phase starts with the reference output of one acquisition channel. It develo
 **Project pointers.** [Changes of access](../science/interpretation.md#4-consequential-changes-of-access); [encoded source example](../science/examples.md#encoding-before-acquisition-changes-the-hypotheses); [exact scope](../science/channel_bound.md#exact-scope-of-the-conclusion); [examples bridge](WATROUS_BRIDGE.md#scope-and-examples).
 
 <a id="m29"></a>
-### M29 — The theorem, its evidence, and its attribution
+### M29 — Shared comparisons meet the centered Haar converse
 
-**Central question.** Which conclusions are proved here, which ingredients are inherited, and what do the finite checks establish?
+**Central question.** Why does the optimal collective copy count scale as $`C_n^{-1/2}`$ in the stated regime?
 
-**Understanding target.** The channel and threshold claims rest on proofs over all relevant dimensions and pure inputs. Finite matrix checks test specific normalizations, moments, and boundary examples; they do not establish universal quantifiers or optimal exponents. Haar moments, binary discrimination, recovery, and SWAP estimation are established ingredients. The cited noisy-learning models require comparison by source promise, channel, and allowed measurements before any distinct contribution is stated.
+**Understanding target.** In the collective pair average, overlapping edges contribute at most $`\mu^{3/2}`$ and disjoint edges have zero covariance on each fixed source. The resulting variance proves the test at $`C_n\geq2/d`$. The converse conditions the Haar prior on a small centered round-trip norm and bounds centered moments without the one-cycle term. Both arguments give scale $`C_n^{-1/2}`$. A block of at most $`b`$ coherent copies gives the upper bound $`O_\delta(C_n^{-1/2}+1/(bC_n))`$.
 
-**Dependencies and story role.** [M17](#m17), [M23](#m23), [M24](#m24), [M26](#m26), [M27](#m27), [M28](#m28). This separates the mathematical conclusion from stronger claims unsupported by it.
+**Dependencies and story role.** [M16](#m16), [M17](#m17), [M24](#m24), [M25](#m25), [M27](#m27). This identifies which parts of the quantitative rate use collective processing and a pure-source guarantee.
 
-**Conceptual connection.** Proof, finite verification, and attribution answer different scientific questions and support different kinds of confidence.
+**Conceptual connection.** Pair overlap in the test and trace cycles in the converse are two ways of accounting for correlations across copies of one fixed source.
 
-**Watrous anchor.** [Section 3.1.1, Theorem 3.4](https://jhwatrous.github.io/TQI.3.pdf), and [Sections 7.1.1–7.2.1](https://jhwatrous.github.io/TQI.7.pdf) identify key exact imported results. Comparisons with primary research remain attribution, not additional educational anchors.
+**Watrous anchor.** [Sections 7.1.1–7.2.1](https://jhwatrous.github.io/TQI.7.pdf) supply the permutation and Haar identities, and [Section 3.1.1](https://jhwatrous.github.io/TQI.3.pdf) turns copy-state distance into an operational lower bound.
 
-**Project pointers.** [Related work](../references/RELATED_WORK.md); [verification scope](../verification/README.md#what-the-checks-establish); [exact second moment](../science/channel_bound.md#an-exact-second-moment-identity); [source route](WATROUS_BRIDGE.md#source-route).
+**Project pointers.** [Coherent blocks](../science/minimax_collective.md#one-decision-rule-at-every-coherent-block-size), [centered Haar converse](../science/minimax_collective.md#converse-from-centered-haar-moments), [attribution](../references/RELATED_WORK.md#collective-purity-advantage), and [verification scope](../verification/README.md#what-the-checks-establish).
 
 <a id="m30"></a>
-### M30 — Synthesis: a sharp acquisition boundary with a simple test
+### M30 — Synthesis: the noise budget and optimal collective rate
 
 **Central question.** What is the complete scientific claim once the converse, construction, and model boundaries are combined?
 
-**Understanding target.** For one fixed arbitrary pure source versus the maximally mixed source, with independent heterogeneous local depolarization before learner access and fixed error tolerance $`0\lt \delta\lt 1/2`$, polynomial-copy learnability is equivalent to $`B_n=O(\log n)`$. C1 proves necessity for unrestricted collective measurements; U1 attains sufficiency with pairwise Bell measurements and polynomial resources given adequate noise information. The result specifies neither an optimal exponential constant nor a quantum-to-classical advantage ratio, and it does not classify arbitrary channels.
+**Understanding target.** For one fixed arbitrary pure source versus the maximally mixed source, with independent heterogeneous local depolarization before learner access and fixed error tolerance $`0\lt \delta\lt 1/2`$, polynomial-copy learnability is equivalent to $`B_n=O(\log n)`$. C1 proves necessity for unrestricted collective measurements; U1 attains sufficiency with pairwise Bell measurements and polynomial resources given adequate noise information. T2 gives the minimax copy scale $`\Theta_\delta(C_n^{-1/2})`$ at known profiles with $`C_n\geq2/d`$. It also gives a comparison to adaptive two-copy measurements in the specified homogeneous regime. These rates pertain to the same unencoded source.
 
 **Dependencies and story role.** [M18](#m18), [M23](#m23), [M24](#m24), [M25](#m25), [M27](#m27), [M28](#m28), [M29](#m29). This closes the local-to-global argument and states its conclusion with every operational qualification attached.
 
-**Conceptual connection.** Information lost during acquisition constrains every later computation, while an elementary pair comparison can attain the resulting feasibility boundary.
+**Conceptual connection.** An elementary pair comparison attains the feasibility boundary. A coherent weighted average across many copies can attain a lower copy cost within that same boundary.
 
 **Watrous anchor.** [Sections 2.2.1 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf), [Section 3.1.1](https://jhwatrous.github.io/TQI.3.pdf), and [Sections 7.1.1–7.2.1](https://jhwatrous.github.io/TQI.7.pdf) provide the common channel, decision, and symmetry language for this synthesis.
 
-**Project pointers.** [Precise result map](../science/model.md#4-principal-results-and-their-proof-homes); [T1](../science/threshold.md#theorem-t1-polynomial-learnability-if-and-only-if-the-budget-is-logarithmic); [resource interpretation](../science/interpretation.md); [result bridge](WATROUS_BRIDGE.md#reading-the-result).
+**Project pointers.** [Precise result map](../science/model.md#4-principal-results-and-their-proof-homes); [T1](../science/threshold.md#theorem-t1-polynomial-learnability-if-and-only-if-the-budget-is-logarithmic); [T2](../science/minimax_collective.md); [resource interpretation](../science/interpretation.md); [result bridge](WATROUS_BRIDGE.md#reading-the-result).

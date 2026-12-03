@@ -2,7 +2,7 @@
 
 The channel bound controls how well **any measurement on all received copies** can distinguish a pure source from a maximally mixed source. Its parameter is the largest output eigenvalue of the channel composed with its Petz recovery map. This formulation includes nonunital channels and reference outputs with nonfull support.
 
-The [operational model](model.md) specifies the source access and resources. The [depolarizing threshold](threshold.md) applies the bound to heterogeneous local noise. [Worked examples](examples.md) give exact channel calculations and show why the parameter is a sufficient hardness criterion, not a complete test of identifiability. Attribution and the comparison with prior results are in [related work](../references/RELATED_WORK.md).
+The [operational model](model.md) specifies the source access and resources. The [centered Haar converse](minimax_collective.md#converse-from-centered-haar-moments) refines the moment bound for local depolarization. The [depolarizing threshold](threshold.md) applies the bound to heterogeneous local noise. [Worked examples](examples.md) give exact channel calculations and show why the parameter is a sufficient hardness criterion, not a complete test of identifiability. Attribution and the comparison with prior results are in [related work](../references/RELATED_WORK.md).
 
 ## Setup and channel parameter
 

@@ -4,7 +4,7 @@ An unknown pure state can be recognized without learning its direction: compare 
 
 The selected educational anchor is **John Watrous, *The Theory of Quantum Information* (2018)**. It supplies the language of states, channels and measurements, the operational meaning of trace distance, and the symmetric-subspace identity for random pure states. This bridge connects those ingredients to the channel-dependent lower bound and the logarithmic noise-budget criterion proved in the repository.
 
-The argument has two directions. A lower bound must control every permitted measurement, so it studies the distinguishability of the entire received state. An upper bound must exhibit an actual procedure, so it identifies a purity gap and measures it. Their meeting point is the same total local-noise budget.
+The argument has two directions. A lower bound must control every permitted measurement, so it studies the distinguishability of the entire received state. An upper bound must exhibit an actual procedure, so it identifies a purity gap and measures it. Their first meeting point is the total local-noise budget. Weighting the comparisons by the known local rates gives a sharper meeting point for the optimal copy count.
 
 <a id="source-route"></a>
 ## 1. The selected source and the route through it
@@ -466,6 +466,15 @@ B_n=O(\log n)
 
 The positive procedure uses pairs; the necessity statement already permits a joint measurement on all copies. This establishes a feasibility boundary, not equality of their optimal copy counts.
 
+<a id="weighted-purity-bridge"></a>
+### From a pair comparison to the weighted collective rate
+
+Watrous [Section 7.1.1](https://jhwatrous.github.io/TQI.7.pdf) supplies the swap and permutation operators, and [Section 2.3.1](https://jhwatrous.github.io/TQI.2.pdf) supplies the spectral measurement description. Start from a local swap $`F_j`$ and give it weight $`t_j=\eta_j^2`$. Adding $`(1-t_j)I/2`$ preserves the identity coefficient of the Pauli expansion of $`F_j`$. The product of these local factors measures a weighted correlation on one pair of received copies.
+
+The key next step comes from the pure input. Its squared Pauli coefficients obey a local Fourier duality, so the second-moment weights of the pair measurement are each no larger than the dual weights in its mean. For one site with $`t=1/2`$, a pure state's three squared nonidentity Pauli coefficients sum to one. The collision factor is $`7/16`$, the mean has the dual multiplier $`1+3/7`$, and the second moment has multiplier $`1+1/7`$. Thus the mean is $`5/8`$ and the second moment is $`1/2`$. This example illustrates the variance comparison. The uniform multi-qubit rate also uses $`C_n\geq2/d`$ to compare with the null.
+
+The collective test measures the spectral decomposition of the average over all copy pairs. The shared-copy terms do not reduce to independent trials. Expanding the square separates identical, overlapping and disjoint pairs. The identical and overlapping contributions are bounded by $`\mu`$ and $`\mu^{3/2}`$ at pure-source mean $`\mu`$. The number of terms of each kind then gives the copy scale. On the converse side, [Watrous's Haar identity](#haar-moments) gives the size of the centered round-trip output, and the cycle expansion applied to a traceless operator removes the first-order term. The [T2 proof](../science/minimax_collective.md) supplies both local arguments and the block-size guarantee.
+
 <a id="scope-and-examples"></a>
 ## 10. Examples that fix the meaning of the result
 
@@ -494,7 +503,7 @@ Using $`I_2/2`$ as the received null would describe the wrong experiment. The [a
 
 Independent acquisition is also substantive. A common unknown unitary applied to every copy preserves their joint purity comparison, whereas independent random unitaries can destroy it. The one-copy channel average alone does not specify the repeated-copy experiment when noise is correlated.
 
-Finally, the asymptotic statements have precise limits. For $`B_n=o(n)`$, the proved bounds imply $`\log M_n(\delta)=\Theta_\delta(1+B_n)`$, without fixing the optimal exponential constant. Some extensive-noise profiles make the hypotheses overlap exactly. Failure of an eventual $`O(\log n)`$ bound can occur only on a subsequence; it does not by itself mean superpolynomial growth at every large size. These cases are addressed in [T1's qualifications](../science/threshold.md#consequences-and-asymptotic-qualifications).
+Finally, the asymptotic statements have precise limits. For $`B_n=o(n)`$, the proved bounds imply $`\log M_n(\delta)=\Theta_\delta(1+B_n)`$. The weighted theorem further determines $`M_n(\delta)=\Theta_\delta(C_n^{-1/2})`$ from the full noise profile. Some extensive-noise profiles make the hypotheses overlap exactly. Failure of an eventual $`O(\log n)`$ bound can occur only on a subsequence; it does not by itself mean superpolynomial growth at every large size. These cases are addressed in [T1's qualifications](../science/threshold.md#consequences-and-asymptotic-qualifications).
 
 <a id="reading-the-result"></a>
 ## 11. Returning to the canonical statements
@@ -507,6 +516,7 @@ The source-to-project connection is now explicit: Watrous turns random pure stat
 | What is proved for an arbitrary acquisition channel? | [C1 and C2](../science/channel_bound.md) |
 | How is the positive test implemented and counted? | [U1 and its circuit](../science/constructive_test.md) |
 | Why is the total budget logarithmic? | [T1 and its proof](../science/threshold.md) |
+| What fixes the optimal copy scale for the weighted test? | [T2 and its proof](../science/minimax_collective.md) |
 | What happens for partial trace, amplitude damping or dephasing? | [Worked channels](../science/examples.md) |
 | Which tools and nearby results are established prior work? | [Related work](../references/RELATED_WORK.md) |
 | What do the numerical checks establish? | [Verification guide](../verification/README.md) |
