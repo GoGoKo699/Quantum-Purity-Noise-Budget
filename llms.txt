@@ -10,7 +10,7 @@ Authoritative files:
 - README.md: principal result, direct reading routes, reproduction and contact.
 - science/model.md: source interface, same fixed unknown pure state across
   copies, maximum-copy minimax error criterion, asymptotic quantifiers, notation
-  and the C1/U1/T1/T2 result map.
+  and the C1/U1/T1/T2/T3 result map.
 - science/channel_bound.md: general acquisition channel, support conventions,
   Petz round trip, Haar collision-moment proof and all-copy converse.
 - science/constructive_test.md: random-Pauli output-purity floor, SWAP testing,
@@ -20,6 +20,9 @@ Authoritative files:
 - science/minimax_collective.md: matching copy law when C_n>=2/d, weighted
   collective measurement, pure-source Pauli duality, centered Haar prior,
   coherent-block guarantees, and the matched adaptive-pair comparison.
+- science/unital_collective.md: calibrated arbitrary local unital qubit channels,
+  directional weighted pair observable, signed coefficient inequality, exact
+  polynomial threshold, minimax rate and matched-fidelity separation.
 - science/examples.md: worked channels and counterexamples explaining the
   general parameter, nonunital outputs and identifiability.
 - science/interpretation.md: physical mechanism, copy and computation resources,
@@ -36,7 +39,7 @@ Authoritative files:
 - verification/run_all.py: deterministic finite matrix and boundary checks.
 
 Reader routes:
-- For the scientific story, read model.md, threshold.md, minimax_collective.md and interpretation.md.
+- For the scientific story, read model.md, threshold.md, minimax_collective.md, unital_collective.md and interpretation.md.
 - For study, begin with learning/MILESTONES.md, then use the relevant sections of
   learning/WATROUS_BRIDGE.md alongside each milestone's canonical science links.
   The map follows this project's dependencies rather than the book's contents;
@@ -44,7 +47,8 @@ Reader routes:
 - For the converse, read model.md and channel_bound.md, including the exact
   support and error conventions. Then compare the relevant source in RELATED_WORK.md.
 - For a known-budget pair test, read constructive_test.md. For the rate-adapted
-  collective spectral measurement, read minimax_collective.md.
+  collective spectral measurement, read minimax_collective.md and, for the
+  calibrated directional extension, unital_collective.md.
 - For a boundary or apparent counterexample, read examples.md and check whether
   the source promise, independence across copies or pre-noise access changed.
 - For reproduction, run the documented verification command and distinguish
@@ -62,8 +66,15 @@ Scientific distinctions to preserve:
   its support. The Petz recovery map is analysis, not a free physical operation.
 - The general channel parameter is a sufficient lower-bound criterion, not a
   complete classification of arbitrary channels.
-- The iff polynomial threshold is for independent heterogeneous local
-  depolarization: B_n=sum_i(1-eta_i^2)=O(log n), equivalently sum_i(1-eta_i)=O(log n).
+- T1's polynomial threshold for independent heterogeneous local depolarization
+  is B_n=sum_i(1-eta_i^2)=O(log n), equivalently sum_i(1-eta_i)=O(log n).
+- T3 extends the iff criterion to all calibrated independent local unital qubit
+  channels: sum_(j,i)(1-lambda_(j,i)^2)=O(log n), with signed Bloch eigenvalues.
+  Its matching collective rate is Theta_delta(C^-1/2) for
+  C=prod_j[(1+sum_i lambda_(j,i)^4)/4]>=2/d. Physical Pauli positivity controls
+  signed second-moment coefficients. It does not cover nonunital channels,
+  correlated noise or uncalibrated axes. Equal average gate fidelity need not
+  determine the optimal copy rate.
 - Polynomial bounds are eventually uniform in n at fixed error below one half.
   Merely failing O(log n), including oscillations, is different from the budget
   divided by log n tending to infinity.
@@ -79,7 +90,7 @@ Scientific distinctions to preserve:
 - Haar moments, Petz recovery, SWAP testing, noisy two-copy lower bounds,
   entanglement-breaking all-memory bounds and partial-trace indistinguishability
   are inherited. Read the explicit attribution before making originality claims.
-- Finite double-precision checks support the tested formulas and examples;
+- Finite rational coefficient checks and double-precision matrix checks support the tested formulas and examples;
   they do not prove all-dimension results or establish external peer review.
 - Watrous is the sole educational anchor. Primary research references remain
   essential for attribution and proof ingredients. Distinguish textbook

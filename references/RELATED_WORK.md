@@ -16,6 +16,13 @@ The relevant comparisons involve three separate choices: the promise on the orig
 T2 reuses those ingredients. The new step is a pure-state Pauli duality bound on the variance for each fixed source, replacing the comparator's average-source calculation in the attaining test. This yields matching minimax copy bounds and uniform constants at known heterogeneous noise profiles with $`C_n\geq2/d`$. The companion's homogeneous Haar-average theorem also covers stronger noise for which this uniform construction supplies no upper bound.
 
 
+<a id="unital-extension"></a>
+### Calibrated unital-qubit noise: the extension beyond depolarization
+
+The [unital minimax result T3](../science/unital_collective.md) extends T2 from one scalar retention per site to every known independent local unital qubit channel. A signed Bloch singular value decomposition reduces each site to a Pauli-diagonal CPTP map. The Pauli-channel positivity tetrahedron and the pure-projector weight enumerator transform are established ingredients; the new step is using the physical probability constraints to dominate the **absolute values** of the anisotropic second-moment coefficients by the dual mean coefficients. This matters because those coefficients need not be positive in a heterogeneous Pauli channel. The pair-sum variance and centered Haar converse then apply without changing the unknown-source or receiver promises.
+
+The demonstrated matched-average-fidelity dephasing/depolarizing example separates two input noise models at equal average gate fidelity, not two algorithms or quantum versus classical measurement. The optimal-rate condition, independent-copy assumption and supplied calibration remain essential. Neither the homogeneous Haar-average theorem of the companion nor the adaptive-two-copy depolarizing result below establishes this anisotropic minimax theorem.
+
 <a id="cgk2026"></a>
 ### Cotler, Gong and Kannan: noisy two-copy purity testing
 
@@ -30,7 +37,7 @@ T2 reuses those ingredients. The new step is a pure-state Pauli duality bound on
 
 **Relation.** This lower bound applies to the adaptive two-copy reset baseline. A minimax protocol also succeeds on their Haar prior, so it inherits the lower bound. When $`C_n\geq d^{-1/2}`$ in the homogeneous asymptotic regime, their lower bound is $`\Omega(C_n^{-1})`$ and the two-copy version of T2 matches it uniformly over all pure inputs. The unrestricted T2 rate is $`\Theta_\delta(C_n^{-1/2})`$. Their noise-resilient encoded-state example gives a separate source promise.
 
-Theorem numbering above was checked in the January 14, 2026 preprint and the published main text; the preprint is explicitly identified where it supplies the formal statement.
+Theorem numbering above was checked in the January 14, 2026 preprint and the published main text; the preprint is explicitly identified where it supplies the formal statement. The primary v2 Section 2.2 and Appendix E.1, Theorem E.2 and Eq. (31), were directly rechecked for T3: they assume depolarization of each pair before an arbitrary pair measurement and a Haar prior, and do not claim a general anisotropic collective minimax law. No adaptive-two-copy lower bound for every anisotropic profile is imported.
 
 <a id="bhalerao2026"></a>
 ### Bhalerao, Nuradha and Leditzky: arbitrary memory under entanglement-breaking noise
@@ -204,6 +211,6 @@ Theorem 4 states that a unital qubit channel in canonical Bloch form is entangle
 
 The channel bound and the product-depolarizing criterion are proved in this repository. The cited works establish the surrounding models and the standard ingredients. No claim of absolute priority follows from this bounded comparison.
 
-The polynomial-sample equivalence concerns the specified product-depolarizing family. T2 fixes the minimax copy scale on the stated $`C_n\geq2/d`$ profiles without classifying larger noise profiles. The general Petz parameter is a sufficient condition for hardness, not a complete classification of acquisition channels. The conclusions do not cover source-side encoding, access to the noise environment, a state-preparation oracle, or promises that restrict the pure states to a protected family.
+T1 and T2 cover the product-depolarizing family, and T3 extends the polynomial-sample equivalence and matching collective rate in the signal regime to independent calibrated local unital qubit channels. The rate bounds do not classify all lower-signal noise profiles. The general Petz parameter is a sufficient condition for hardness, not a complete classification of acquisition channels. The conclusions do not cover source-side encoding, access to the noise environment, a state-preparation oracle, or promises that restrict the pure states to a protected family.
 
 Bibliographic metadata and the stated locators were checked against primary publisher, author, or arXiv sources on October 25, 2026. Version-dependent statements and the one abstract-only comparison are identified above.

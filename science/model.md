@@ -56,7 +56,7 @@ The error tolerance is fixed independently of $`n`$. The statement permits finit
 
 ## 3. Local depolarization and total noise
 
-The family admitting an exact polynomial-complexity criterion is
+The first family admitting an exact polynomial-complexity criterion (T1) is
 
 ```math
 \mathcal N_n=\bigotimes_{i=1}^{n}\mathcal D_{\eta_{n,i}},
@@ -81,6 +81,15 @@ Then $`\Lambda_n`$ is the expected number of replaced sites per source copy in t
 
 The parameter $`B_n`$ enters the channel proof naturally. The equivalent budget $`\Lambda_n`$ gives a direct operational interpretation. Neither counts gate errors in the learner's later computation.
 
+For the calibrated unital-qubit extension, the $`j`$-th site's Bloch map has a signed singular value decomposition by proper rotations. The learner knows the local output axes; rotating the input axes simply relabels the unrestricted pure-state promise. Let $`\lambda_{j,i}`$, $`i=X,Y,Z`$, be its resulting signed Pauli eigenvalues, and define
+
+```math
+C=\prod_j\frac{1+\sum_i\lambda_{j,i}^4}{4},\qquad
+B_{\mathrm{u}}=\sum_{j,i}(1-\lambda_{j,i}^2).
+```
+
+Here $`B_{\mathrm{u}}`$ is a contraction budget rather than a count of replacements. In the depolarizing specialization it equals $`3B_n`$ and $`C=C_n`$. The [unital theorem T3](unital_collective.md) establishes the logarithmic criterion for this broader family with the same operational promise.
+
 ## 4. Principal results and their proof homes
 
 | Result | Statement | Authoritative account |
@@ -89,8 +98,9 @@ The parameter $`B_n`$ enters the channel proof naturally. The equivalent budget 
 | **U1: constructive test** | A uniform output-purity floor for every pure input and an explicit two-copy procedure with bounded error | [Constructive test](constructive_test.md) |
 | **T1: logarithmic budget** | For heterogeneous local depolarization, polynomial-copy learnability holds exactly when $`B_n=O(\log n)`$, equivalently $`\Lambda_n=O(\log n)`$ | [Noise threshold](threshold.md) |
 | **T2: optimal collective rate** | Known heterogeneous rates with $`C_n=\prod_j(1+3\eta_j^4)/4\geq2/d`$ give the minimax copy complexity $`\Theta_\delta(C_n^{-1/2})`$ and a weighted test at any coherent block size | [Optimal collective rate](minimax_collective.md) |
+| **T3: calibrated unital rate** | For independent known local unital qubit channels, polynomial copies iff $`B_{\mathrm{u}}=O(\log n)`$; matching minimax rate $`\Theta_\delta(C^{-1/2})`$ at $`C\geq 2/d`$ | [Unital collective rate](unital_collective.md) |
 
-The central classification is
+For depolarizing acquisition the central classification is
 
 ```math
 M_n(\delta)\text{ is polynomially bounded in }n
@@ -99,6 +109,8 @@ B_n=O(\log n).
 ```
 
 The sufficient procedure also has polynomial gate complexity. A fixed nonzero local noise rate on a positive fraction of sites gives an exponential lower bound on copies. If $`B_n/\log n\to\infty`$, the required copy count is superpolynomial. If $`B_n`$ merely fails to be $`O(\log n)`$, possibly through oscillations, the conclusion is that no uniform polynomial bound exists.
+
+T3 independently proves the analogous logarithmic criterion for the calibrated unital family with $`B_{\mathrm{u}}`$ replacing $`B_n`$. Its proof also identifies the directional noise spectrum as necessary for predicting the rate in the stated signal regime.
 
 For $`B_n=o(n)`$, the condition $`C_n\geq2/d`$ eventually holds, and T2 fixes the optimal exponential scale from the individual rates. For some extensive noise profiles the promises overlap exactly, giving infinite sample complexity.
 
@@ -118,6 +130,6 @@ At one copy, $`M_1=\sigma`$ for every channel. Multi-copy information comes from
 
 ## 6. Reading route and attribution
 
-Read the [channel converse](channel_bound.md), then the [constructive test](constructive_test.md) and their combination in the [threshold theorem](threshold.md). The [weighted collective test](minimax_collective.md) resolves the copy rate where its uniform gap is available. The [worked channels](examples.md) explain nonunital outputs, partial traces and exact failures of identifiability. The [interpretation](interpretation.md) brings together sample cost, available operations and the physical meaning of the budget.
+Read the [channel converse](channel_bound.md), then the [constructive test](constructive_test.md) and their combination in the [threshold theorem](threshold.md). The [weighted collective test](minimax_collective.md) resolves the depolarizing copy rate where its uniform gap is available; the [unital extension](unital_collective.md) obtains the analogous physical-channel bound. The [worked channels](examples.md) explain nonunital outputs, partial traces and exact failures of identifiability. The [interpretation](interpretation.md) brings together sample cost, available operations and the physical meaning of the budget.
 
 The [related-work account](../references/RELATED_WORK.md) separates the contribution from the inherited Haar moment identity, Petz recovery, SWAP purity estimation, noisy two-copy learning bounds, collective bounds for entanglement-breaking noise, and partial-trace indistinguishability. The [verification guide](../verification/README.md) documents finite checks and their limits. Universal and asymptotic claims rest on the proofs, rather than on numerical enumeration.
