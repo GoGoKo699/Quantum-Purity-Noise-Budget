@@ -475,6 +475,15 @@ The key next step comes from the pure input. Its squared Pauli coefficients obey
 
 The collective test measures the spectral decomposition of the average over all copy pairs. The shared-copy terms do not reduce to independent trials. Expanding the square separates identical, overlapping and disjoint pairs. The identical and overlapping contributions are bounded by $`\mu`$ and $`\mu^{3/2}`$ at pure-source mean $`\mu`$. The number of terms of each kind then gives the copy scale. On the converse side, [Watrous's Haar identity](#haar-moments) gives the size of the centered round-trip output, and the cycle expansion applied to a traceless operator removes the first-order term. The [T2 proof](../science/minimax_collective.md) supplies both local arguments and the block-size guarantee.
 
+<a id="unital-purity-bridge"></a>
+### From isotropic swaps to calibrated directional noise
+
+Watrous's channel and measurement language also covers a known local unital qubit map. Choose proper rotations for a signed singular value decomposition of its Bloch matrix. Because the pure source is unrestricted, changing its input basis changes neither hypothesis; calibrating and undoing its output rotation makes the channel Pauli diagonal in the learner's chosen basis. The Bell-diagonal Choi matrix describes a distribution over four Pauli conjugations. This is a channel decomposition, not an environment label supplied to the learner.
+
+The new [unital theorem](../science/unital_collective.md) uses a distinct retention weight $`t_i=\lambda_i^2`$ on each local Pauli axis in the pair comparison. The product of two different Pauli-pair operators contributes a minus sign. This makes the second-moment coefficients potentially signed: for example, the physical channel with Bloch spectrum $`(1/10,1/2,1/2)`$ has $`t_X=1/100`$ and $`t_Yt_Z=1/16`$, so its second-moment coefficient on $`X`$ is negative. The proof uses nonnegative Pauli mixture probabilities and a positive covariance Gram matrix to show the absolute value of each second-moment coefficient is bounded by its dual mean coefficient. This is what lets the depolarizing variance argument survive anisotropy without assuming that different axis weights are equal.
+
+The [matched-fidelity example](../science/unital_collective.md#matched-average-gate-fidelity-can-conceal-exponentially-different-copy-budgets) compares two physical positive spectra with the same average gate fidelity. Their fourth-power sums differ, and the rate theorem therefore distinguishes their optimal copy counts by an exponential factor for large registers. Identical average fidelity is not a sufficient acquisition statistic for this task. A calibrated Bell pair test remains constructive, while the collective spectral measurement has separately charged quantum storage. The textbook supplies the channel, operator and discrimination language; the signed coefficient inequality and its statistical consequences are the project's theorems.
+
 <a id="scope-and-examples"></a>
 ## 10. Examples that fix the meaning of the result
 
@@ -490,7 +499,7 @@ The following cases separate information loss, a weak lower bound, and a change 
 
 For a concrete instance, fully replace one qubit and leave the others noiseless. Then $`B_n=1`$ and $`A_n=1/4`$. For $`n\ge3`$, the gap from the null purity is at least $`1/8`$, so a constant number of SWAP pairs suffices at fixed error. The size qualification matters: for two qubits, a Bell-state source with one qubit replaced produces exactly $`I_4/4`$, and testing is impossible. The eventual constant-copy statement concerns the family as the number of otherwise noiseless qubits grows.
 
-Full dephasing is a particularly useful boundary. Basis states survive it, so the maximum defining $`\kappa`$ is large. Yet the particular pure state $`d^{-1/2}\sum_j|j\rangle`$ has a maximally mixed diagonal. One impossible pure input defeats a worst-case guarantee. C1 is a sufficient hardness criterion for general channels; the iff classification is proved for the product-depolarizing family.
+Full dephasing is a particularly useful boundary. Basis states survive it, so the maximum defining $`\kappa`$ is large. Yet the particular pure state $`d^{-1/2}\sum_j|j\rangle`$ has a maximally mixed diagonal. One impossible pure input defeats a worst-case guarantee. C1 is a sufficient hardness criterion for general channels. The iff classification is proved for independent product unital qubit channels by T3, but the matching copy-rate upper bound requires the stated signal regime.
 
 A nonunital example also explains why the output null is kept as $`\sigma`$. One-qubit amplitude damping with probability $`g`$ sends $`I_2/2`$ to
 
@@ -516,7 +525,8 @@ The source-to-project connection is now explicit: Watrous turns random pure stat
 | What is proved for an arbitrary acquisition channel? | [C1 and C2](../science/channel_bound.md) |
 | How is the positive test implemented and counted? | [U1 and its circuit](../science/constructive_test.md) |
 | Why is the total budget logarithmic? | [T1 and its proof](../science/threshold.md) |
-| What fixes the optimal copy scale for the weighted test? | [T2 and its proof](../science/minimax_collective.md) |
+| What fixes the optimal copy scale for the depolarizing weighted test? | [T2 and its proof](../science/minimax_collective.md) |
+| How does the rate extend to calibrated directional noise? | [T3 and its proof](../science/unital_collective.md) |
 | What happens for partial trace, amplitude damping or dephasing? | [Worked channels](../science/examples.md) |
 | Which tools and nearby results are established prior work? | [Related work](../references/RELATED_WORK.md) |
 | What do the numerical checks establish? | [Verification guide](../verification/README.md) |

@@ -1,6 +1,6 @@
 # Thirty milestones for the purity noise-budget result
 
-These milestones organize the project by mathematical dependency and scientific purpose. **Phase I contains twelve background milestones**, moving from individual states and operations to the clean collective-testing problem. **Phase II contains eighteen narrative and innovation milestones**, moving from a single acquisition channel to its collective moment bound, the heterogeneous noise threshold, the weighted collective rate, and their operating regimes. The allocation follows the proof: its operational and symmetry foundations are substantial, while its main argument requires separate converse, construction, asymptotic, and scope analyses.
+These milestones organize the project by mathematical dependency and scientific purpose. **Phase I contains twelve background milestones**, moving from individual states and operations to the clean collective-testing problem. **Phase II contains eighteen narrative and innovation milestones**, moving from a single acquisition channel to its collective moment bound, the heterogeneous noise threshold, the weighted collective rate, its axis-dependent unital extension, and their operating regimes. The allocation follows the proof: its operational and symmetry foundations are substantial, while its main argument requires separate converse, construction, asymptotic, and scope analyses.
 
 John Watrous, *The Theory of Quantum Information* (2018), is the educational anchor throughout. Specific sections supply the background language and results. The repository's scientific files are authoritative for the channel bound, its local calculations, and the threshold theorem; a Watrous pointer does not attribute those project results to the textbook. The [Watrous bridge](WATROUS_BRIDGE.md#source-route) records the source route and the distinction between imported ingredients and local derivations. Other references in the repository serve scientific attribution.
 
@@ -377,17 +377,17 @@ The phase starts with the reference output of one acquisition channel. It develo
 <a id="m25"></a>
 ### M25 — Pauli duality controls the weighted comparison
 
-**Central question.** What makes a noise-weighted pair observable informative for every pure input?
+**Central question.** What makes a noise-weighted pair observable informative for every pure input, even for anisotropic noise?
 
-**Understanding target.** The local factor $`t_jF_j+(1-t_j)I/2`$ uses $`t_j=\eta_j^2`$. Let $`Z`$ sum squared Pauli coefficients with site-dependent weights. For a pure projector, Pauli commutation signs transform the mean into $`C_n Z(v)`$ with $`v_j=(1-t_j^2)/(1+3t_j^2)`$. The second moment has weights $`q_j\leq v_j`$. Nonnegative coefficients give a pure-source mean at least $`C_n`$ and a second moment at most that mean.
+**Understanding target.** The local factor $`t_jF_j+(1-t_j)I/2`$ uses $`t_j=\eta_j^2`$. Let $`Z`$ sum squared Pauli coefficients with site-dependent weights. For a pure projector, Pauli commutation signs transform the mean into $`C_n Z(v)`$ with $`v_j=(1-t_j^2)/(1+3t_j^2)`$. The second moment has weights $`q_j\leq v_j`$. Nonnegative coefficients give a pure-source mean at least $`C_n`$ and a second moment at most that mean. For calibrated unital maps, set $`t_i=\lambda_i^2`$. The squared local kernel can have negative anisotropic coefficients $`q_i`$. The Pauli probability constraints prove $`|q_i|\leq v_i`$ via a correlation determinant and a convex polygon maximum; tensoring preserves the domination.
 
 **Dependencies and story role.** [M01](#m01), [M21](#m21), [M22](#m22), [M24](#m24). This prepares a sharper copy bound after the complete polynomial classification.
 
 **Conceptual connection.** The same pure-state identity that gives the signal also bounds the variance of the noise-weighted measurement.
 
-**Watrous anchor.** [Sections 2.1.2 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf) fix states and measurement probabilities, and [Section 7.1.1](https://jhwatrous.github.io/TQI.7.pdf) supplies the permutation operator. The heterogeneous Pauli calculation is in T2.
+**Watrous anchor.** [Sections 2.1.2 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf) fix states and measurement probabilities, and [Section 7.1.1](https://jhwatrous.github.io/TQI.7.pdf) supplies the permutation operator. The heterogeneous Pauli calculation is in T2, and the anisotropic positivity argument is in T3.
 
-**Project pointers.** [Uniform mean](../science/minimax_collective.md#a-uniform-mean-from-pauli-duality), [uniform variance](../science/minimax_collective.md#a-uniform-variance-bound), and [worked weighted example](WATROUS_BRIDGE.md#weighted-purity-bridge).
+**Project pointers.** [Uniform mean](../science/minimax_collective.md#a-uniform-mean-from-pauli-duality), [uniform variance](../science/minimax_collective.md#a-uniform-variance-bound), and [worked weighted example](WATROUS_BRIDGE.md#weighted-purity-bridge); [signed-coefficient lemma](../science/unital_collective.md#new-local-inequality); [anisotropic bridge](WATROUS_BRIDGE.md#unital-purity-bridge).
 
 <a id="m26"></a>
 ### M26 — Nonunital and singular channels test the general normalization
@@ -411,7 +411,7 @@ The phase starts with the reference output of one acquisition channel. It develo
 
 **Understanding target.** Partial trace can send a maximally entangled pure input to the maximally mixed output. Full dephasing has $`\kappa=1`$ yet maps a uniform coherent superposition to its null. For even $`n`$, completely depolarizing one half of Bell pairs gives $`B_n=n/2`$ and infinite worst-case copy cost. Thus a large coefficient does not certify learnability, and extensive budgets have no universal finite exponential upper bound.
 
-**Dependencies and story role.** [M02](#m02), [M18](#m18), [M24](#m24), [M26](#m26). This fixes the boundary between a sufficient hardness parameter and a complete classification.
+**Dependencies and story role.** [M02](#m02), [M18](#m18), [M24](#m24), [M26](#m26). This fixes the boundary between a sufficient hardness parameter and a complete classification. T3 likewise does not claim a finite copy bound for all strong-noise unital profiles.
 
 **Conceptual connection.** Small average distinguishability and exact overlap of composite hypotheses are different obstructions, although both limit uniform testing.
 
@@ -441,20 +441,20 @@ The phase starts with the reference output of one acquisition channel. It develo
 
 **Understanding target.** In the collective pair average, overlapping edges contribute at most $`\mu^{3/2}`$ and disjoint edges have zero covariance on each fixed source. The resulting variance proves the test at $`C_n\geq2/d`$. The converse conditions the Haar prior on a small centered round-trip norm and bounds centered moments without the one-cycle term. Both arguments give scale $`C_n^{-1/2}`$. A block of at most $`b`$ coherent copies gives the upper bound $`O_\delta(C_n^{-1/2}+1/(bC_n))`$.
 
-**Dependencies and story role.** [M16](#m16), [M17](#m17), [M24](#m24), [M25](#m25), [M27](#m27). This identifies which parts of the quantitative rate use collective processing and a pure-source guarantee.
+**Dependencies and story role.** [M16](#m16), [M17](#m17), [M24](#m24), [M25](#m25), [M27](#m27). This identifies which parts of the quantitative rate use collective processing and a pure-source guarantee. The same overlap and Haar-radius calculation yields T3 once M25 supplies the directional variance bound.
 
 **Conceptual connection.** Pair overlap in the test and trace cycles in the converse are two ways of accounting for correlations across copies of one fixed source.
 
 **Watrous anchor.** [Sections 7.1.1–7.2.1](https://jhwatrous.github.io/TQI.7.pdf) supply the permutation and Haar identities, and [Section 3.1.1](https://jhwatrous.github.io/TQI.3.pdf) turns copy-state distance into an operational lower bound.
 
-**Project pointers.** [Coherent blocks](../science/minimax_collective.md#one-decision-rule-at-every-coherent-block-size), [centered Haar converse](../science/minimax_collective.md#converse-from-centered-haar-moments), [attribution](../references/RELATED_WORK.md#collective-purity-advantage), and [verification scope](../verification/README.md#what-the-checks-establish).
+**Project pointers.** [Coherent blocks](../science/minimax_collective.md#one-decision-rule-at-every-coherent-block-size), [centered Haar converse](../science/minimax_collective.md#converse-from-centered-haar-moments), [attribution](../references/RELATED_WORK.md#collective-purity-advantage), and [verification scope](../verification/README.md#what-the-checks-establish); [unital overlap and converse](../science/unital_collective.md#overlaps-and-finite-copy-decision).
 
 <a id="m30"></a>
 ### M30 — Synthesis: the noise budget and optimal collective rate
 
 **Central question.** What is the complete scientific claim once the converse, construction, and model boundaries are combined?
 
-**Understanding target.** For one fixed arbitrary pure source versus the maximally mixed source, with independent heterogeneous local depolarization before learner access and fixed error tolerance $`0\lt \delta\lt 1/2`$, polynomial-copy learnability is equivalent to $`B_n=O(\log n)`$. C1 proves necessity for unrestricted collective measurements; U1 attains sufficiency with pairwise Bell measurements and polynomial resources given adequate noise information. T2 gives the minimax copy scale $`\Theta_\delta(C_n^{-1/2})`$ at known profiles with $`C_n\geq2/d`$. It also gives a comparison to adaptive two-copy measurements in the specified homogeneous regime. These rates pertain to the same unencoded source.
+**Understanding target.** For one fixed arbitrary pure source versus the maximally mixed source, with independent heterogeneous local depolarization before learner access and fixed error tolerance $`0\lt \delta\lt 1/2`$, polynomial-copy learnability is equivalent to $`B_n=O(\log n)`$. C1 proves necessity for unrestricted collective measurements; U1 attains sufficiency with pairwise Bell measurements and polynomial resources given adequate noise information. T2 gives the minimax copy scale $`\Theta_\delta(C_n^{-1/2})`$ at known profiles with $`C_n\geq2/d`$. It also gives a comparison to adaptive two-copy measurements in the specified homogeneous regime. These rates pertain to the same unencoded source. T3 extends the iff criterion to calibrated independent unital qubit maps with budget $`\sum_{j,i}(1-\lambda_{j,i}^2)`$ and minimax scale $`\Theta_\delta(C^{-1/2})`$ when $`C\geq2/d`$. It also explains why identical average gate fidelity can yield exponentially different copy costs. A full directional-channel calibration is supplied, not learned for free.
 
 **Dependencies and story role.** [M18](#m18), [M23](#m23), [M24](#m24), [M25](#m25), [M27](#m27), [M28](#m28), [M29](#m29). This closes the local-to-global argument and states its conclusion with every operational qualification attached.
 
@@ -462,4 +462,4 @@ The phase starts with the reference output of one acquisition channel. It develo
 
 **Watrous anchor.** [Sections 2.2.1 and 2.3.1](https://jhwatrous.github.io/TQI.2.pdf), [Section 3.1.1](https://jhwatrous.github.io/TQI.3.pdf), and [Sections 7.1.1–7.2.1](https://jhwatrous.github.io/TQI.7.pdf) provide the common channel, decision, and symmetry language for this synthesis.
 
-**Project pointers.** [Precise result map](../science/model.md#4-principal-results-and-their-proof-homes); [T1](../science/threshold.md#theorem-t1-polynomial-learnability-if-and-only-if-the-budget-is-logarithmic); [T2](../science/minimax_collective.md); [resource interpretation](../science/interpretation.md); [result bridge](WATROUS_BRIDGE.md#reading-the-result).
+**Project pointers.** [Precise result map](../science/model.md#4-principal-results-and-their-proof-homes); [T1](../science/threshold.md#theorem-t1-polynomial-learnability-if-and-only-if-the-budget-is-logarithmic); [T2](../science/minimax_collective.md); [T3](../science/unital_collective.md); [matched-fidelity example](../science/unital_collective.md#matched-average-gate-fidelity-can-conceal-exponentially-different-copy-budgets); [resource interpretation](../science/interpretation.md); [result bridge](WATROUS_BRIDGE.md#reading-the-result).

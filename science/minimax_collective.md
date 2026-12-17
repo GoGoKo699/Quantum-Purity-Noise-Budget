@@ -2,6 +2,8 @@
 
 Independent noise can make the purity signal exponentially small. The [logarithmic budget theorem](threshold.md) gives the polynomial-copy boundary for every heterogeneous profile. Here a weighted measurement on many copies determines the optimal copy scale when the signal remains a fixed factor above its null value. Both errors are bounded separately, uniformly over the fixed unknown pure source.
 
+The [unital extension T3](unital_collective.md) treats axis-dependent calibrated local channels, including negative second-moment coefficients, while the present derivation remains specialized to depolarization.
+
 ## Model and statement
 
 Use the [source interface](model.md). Write $`d=2^n`$, $`\tau=I/d`$, and $`\mathcal N=\bigotimes_j\mathcal D_{\eta_j}`$ with known retentions $`0\leq\eta_j\leq1`$. The learner receives independent applications of $`\mathcal N`$ to repeated copies of either $`\tau`$ or one arbitrary pure state $`\psi`$. Set
